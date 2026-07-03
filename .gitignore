@@ -1,0 +1,42 @@
+# ─────────────────────────────────────────────────────────────
+#  Safety net: this repo is a PUBLIC SHOWCASE only.
+#  No proprietary source code, model weights, or credentials.
+# ─────────────────────────────────────────────────────────────
+
+# Secrets / config
+.env
+.env.*
+*.pem
+*.key
+config.json
+**/config/config.json
+
+# Model weights (proprietary / large)
+*.pt
+*.pth
+*.onnx
+*.tar.gz
+*.weights
+
+# Source code (proprietary — intentionally excluded)
+*.py
+*.ipynb
+*.bat
+
+# Python / venv
+venv/
+venv_broken/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS / editor
+desktop.ini
+.DS_Store
+.qodo/
+.vscode/
+.idea/
+
+# Raw / uncurated media (only curated media/ and docs/images/ are tracked)
+**/testing clips/
+*_annotated.mp4
