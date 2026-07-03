@@ -132,6 +132,40 @@ The behavior engine escalates through timed stages rather than reacting per-fram
 
 ---
 
+## ⚙️ How It Runs (Illustrative)
+
+The system operates as a video-analysis pipeline: point it at a live camera stream or a recorded clip, and it produces an **annotated video** plus a **structured event summary**. A representative run looks like:
+
+```bash
+# Analyze a clip and save an annotated output + JSON summary
+python analyze.py \
+    --input   parking_lot.mp4 \
+    --output-dir results/ \
+    --model   yolov8.pt \
+    --conf    0.25 \
+    --device  cuda        # auto-falls back to CPU if no GPU
+```
+
+Each processed video yields an annotated `.mp4` (detection boxes, track IDs, live status overlay) and a JSON summary of the analysis — for example:
+
+```json
+{
+  "analysis_summary": {
+    "current_status": "NORMAL",
+    "current_suspicious_score": 0.0,
+    "evidence_clips": []
+  },
+  "processing_stats": {
+    "total_frames": 224,
+    "average_fps": 28.0
+  }
+}
+```
+
+> ℹ️ Commands and configuration above are shown **for illustration only**. The proprietary implementation, trained weights, and infrastructure config are not part of this repository — see [License & Ownership](#-license--ownership).
+
+---
+
 ## 🛠️ Tech Stack
 
 | Area | Technologies |
